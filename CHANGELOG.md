@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 GitHub Releases mirror these notes and attach the offline zip for each tag:
 https://github.com/FatMii/sse-devtools-panel/releases
 
-## [Unreleased]
+## [1.5.0] — 2026-11-30
 
 ### Added
 
@@ -161,6 +161,7 @@ https://github.com/FatMii/sse-devtools-panel/releases
 
 - Initial public release: Chromium DevTools panel for SSE / EventSource / NDJSON capture, Events, Request, Conversation, Timing, Raw, import/export, and local demo
 
+[1.5.0]: https://github.com/FatMii/sse-devtools-panel/releases/tag/v1.5.0
 [1.4.0]: https://github.com/FatMii/sse-devtools-panel/releases/tag/v1.4.0
 [1.3.0]: https://github.com/FatMii/sse-devtools-panel/releases/tag/v1.3.0
 [1.2.6]: https://github.com/FatMii/sse-devtools-panel/releases/tag/v1.2.6
