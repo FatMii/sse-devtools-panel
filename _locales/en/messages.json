@@ -251,11 +251,56 @@
   "exportFixtureEmpty": {
     "message": "No events to export as fixture."
   },
+  "exportHar": {
+    "message": "Export HAR"
+  },
+  "exportHarTitle": {
+    "message": "Download the selected stream as HAR 1.2. The response body is the raw stream, and the file can be imported again"
+  },
   "importJson": {
-    "message": "Import JSON"
+    "message": "Import"
   },
   "importJsonTitle": {
-    "message": "Import a previously exported stream JSON"
+    "message": "Import a stream JSON, HAR, or .sse file"
+  },
+  "pasteRaw": {
+    "message": "Paste raw"
+  },
+  "pasteRawTitle": {
+    "message": "Rebuild a stream from pasted SSE, NDJSON, or Connect+JSON text"
+  },
+  "pasteRawDialogTitle": {
+    "message": "Paste raw stream"
+  },
+  "pasteRawHint": {
+    "message": "Paste a text/event-stream, NDJSON, or Connect+JSON body."
+  },
+  "pasteRawUrl": {
+    "message": "URL (optional)"
+  },
+  "pasteRawKind": {
+    "message": "Format"
+  },
+  "pasteRawKindAuto": {
+    "message": "Auto"
+  },
+  "pasteRawKindSse": {
+    "message": "SSE"
+  },
+  "pasteRawKindNdjson": {
+    "message": "NDJSON"
+  },
+  "pasteRawKindConnect": {
+    "message": "Connect+JSON"
+  },
+  "pasteRawSubmit": {
+    "message": "Import"
+  },
+  "pasteRawCancel": {
+    "message": "Cancel"
+  },
+  "pasteRawEmpty": {
+    "message": "Paste the stream text first."
   },
   "importFailed": {
     "message": "Import failed: $MSG$",
@@ -1236,6 +1281,21 @@
   },
   "toastExportedFixture": {
     "message": "Exported Fixture"
+  },
+  "toastExportedHar": {
+    "message": "Exported HAR"
+  },
+  "toastImported": {
+    "message": "Imported"
+  },
+  "toastImportedCount": {
+    "message": "Imported $COUNT$ streams",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
   },
   "toastArchiveSaved": {
     "message": "Saved to archives"

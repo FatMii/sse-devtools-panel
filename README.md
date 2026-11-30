@@ -284,8 +284,8 @@ A stream with problems shows **N anomalies** under its time on the left. Click i
 
 ## 💾 Import / export / archives
 
-- **Export** — JSON, CSV, or `.sse` text files
-- **Import** — load a local JSON file and replay it in the panel
+- **Export** — JSON, CSV, `.sse` text, or HAR 1.2
+- **Import** — load a stream JSON, a HAR whose response body was kept, or a `.sse` file. **More → Paste raw** rebuilds a stream from pasted SSE, NDJSON, or Connect+JSON text
 - **Save / Archives** — save the selected stream locally and open it again later
 
 ## 🌐 i18n & settings

@@ -251,11 +251,56 @@
   "exportFixtureEmpty": {
     "message": "没有可导出为 Fixture 的事件。"
   },
+  "exportHar": {
+    "message": "导出 HAR"
+  },
+  "exportHarTitle": {
+    "message": "将当前选中的数据流下载为 HAR 1.2。响应正文是原始流，这个文件可以再导入"
+  },
   "importJson": {
-    "message": "导入 JSON"
+    "message": "导入"
   },
   "importJsonTitle": {
-    "message": "导入此前导出的数据流 JSON"
+    "message": "导入数据流 JSON、HAR 或 .sse 文件"
+  },
+  "pasteRaw": {
+    "message": "粘贴原文"
+  },
+  "pasteRawTitle": {
+    "message": "把粘贴的 SSE、NDJSON 或 Connect+JSON 正文还原成一条流"
+  },
+  "pasteRawDialogTitle": {
+    "message": "粘贴原文"
+  },
+  "pasteRawHint": {
+    "message": "粘贴 text/event-stream、NDJSON 或 Connect+JSON 正文。"
+  },
+  "pasteRawUrl": {
+    "message": "URL（可选）"
+  },
+  "pasteRawKind": {
+    "message": "格式"
+  },
+  "pasteRawKindAuto": {
+    "message": "自动"
+  },
+  "pasteRawKindSse": {
+    "message": "SSE"
+  },
+  "pasteRawKindNdjson": {
+    "message": "NDJSON"
+  },
+  "pasteRawKindConnect": {
+    "message": "Connect+JSON"
+  },
+  "pasteRawSubmit": {
+    "message": "导入"
+  },
+  "pasteRawCancel": {
+    "message": "取消"
+  },
+  "pasteRawEmpty": {
+    "message": "请先粘贴流文本。"
   },
   "importFailed": {
     "message": "导入失败：$MSG$",
@@ -1236,6 +1281,21 @@
   },
   "toastExportedFixture": {
     "message": "已导出 Fixture"
+  },
+  "toastExportedHar": {
+    "message": "已导出 HAR"
+  },
+  "toastImported": {
+    "message": "已导入"
+  },
+  "toastImportedCount": {
+    "message": "已导入 $COUNT$ 条流",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
   },
   "toastArchiveSaved": {
     "message": "已保存到存档"

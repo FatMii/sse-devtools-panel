@@ -197,6 +197,60 @@
   background: var(--canvas);
 }
 
+.paste-raw-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.paste-raw-hint {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.paste-raw-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.paste-raw-form textarea,
+.paste-raw-form input,
+.paste-raw-form select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--stroke);
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+  color: var(--text);
+  padding: 6px 8px;
+}
+
+.paste-raw-form textarea {
+  min-height: 200px;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: var(--text-base);
+}
+
+.paste-raw-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.paste-raw-actions .is-primary,
+.paste-raw-actions .is-primary:hover {
+  border-color: transparent;
+  background: var(--accent);
+  color: #fff;
+}
+
+.paste-raw-actions .is-primary:hover {
+  background: var(--accent-strong);
+}
+
 .stats-grid {
   display: grid;
   gap: 2px;

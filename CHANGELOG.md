@@ -12,6 +12,7 @@ https://github.com/FatMii/sse-devtools-panel/releases
 
 ### Added
 
+- **HAR export and import.** Export the selected stream as HAR 1.2. The response body is the raw stream, and a private `_eventstream` field keeps events and timings so the same file imports back exactly. Import also accepts a Chrome or Charles HAR that still has the response body, plus `.sse` files. **More → Paste raw** rebuilds a stream from pasted SSE, NDJSON, or Connect+JSON text
 - **Streams opened inside iframes are captured.** Both content scripts now run in every frame (`all_frames`,
   including `about:blank` / `srcdoc` frames through `match_about_blank` and `match_origin_as_fallback`), and
   request ids carry a per-frame token so the page and its frames no longer collide. Try it with

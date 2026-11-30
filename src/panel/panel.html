@@ -22,7 +22,7 @@
             data-i18n-title="importJsonTitle"
           >
             <span class="tool-icon" data-icon="import"></span>
-            <span class="tool-label" data-i18n="importJson">Import JSON</span>
+            <span class="tool-label" data-i18n="importJson">Import</span>
           </button>
 
           <div class="menu" id="export-menu">
@@ -66,6 +66,15 @@
                 data-i18n-title="exportFixtureTitle"
               >
                 Export Fixture
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                id="btn-export-har"
+                data-i18n="exportHar"
+                data-i18n-title="exportHarTitle"
+              >
+                Export HAR
               </button>
             </div>
           </div>
@@ -178,6 +187,16 @@
               <button
                 type="button"
                 role="menuitem"
+                id="btn-paste-raw"
+                data-i18n="pasteRaw"
+                data-i18n-title="pasteRawTitle"
+              >
+                Paste raw
+              </button>
+              <div class="menu-separator" role="separator" aria-hidden="true"></div>
+              <button
+                type="button"
+                role="menuitem"
                 id="btn-anomalies"
                 data-i18n="anomalies"
                 data-i18n-title="anomaliesTitle"
@@ -237,7 +256,12 @@
         </div>
       </header>
 
-      <input id="import-file" type="file" accept="application/json,.json" hidden />
+      <input
+        id="import-file"
+        type="file"
+        accept="application/json,.json,.har,application/har+json,.sse,text/event-stream,text/plain"
+        hidden
+      />
 
       <div class="workbench">
         <aside class="sidebar" data-tour="streams">

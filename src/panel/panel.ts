@@ -53,7 +53,9 @@ import {
   elExportJson,
   elExportCsv,
   elExportFixture,
+  elExportHar,
   elImportJson,
+  elPasteRaw,
   elPauseUi,
   elImportFile,
   elSaveArchive,
@@ -120,9 +122,11 @@ import {
   addStaticStream,
   exportSelectedStreamCsv,
   exportSelectedStreamFixture,
+  exportSelectedStreamHar,
   exportSelectedStreamJson,
   importStreamFromFile,
   saveSelectedStreamArchive,
+  showPasteRawDialog,
   type ExportImportHooks,
 } from "./features/export-import";
 import {
@@ -873,6 +877,14 @@ function setupActions(): void {
 
   elExportFixture.addEventListener("click", () => {
     exportSelectedStreamFixture();
+  });
+
+  elExportHar.addEventListener("click", () => {
+    exportSelectedStreamHar();
+  });
+
+  elPasteRaw.addEventListener("click", () => {
+    showPasteRawDialog(exportHooks);
   });
 
   elImportJson.addEventListener("click", () => {

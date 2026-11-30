@@ -74,7 +74,10 @@ export function sanitizeFilenamePart(value: string): string {
   return value.replace(/[<>:"/\\|?*\u0000-\u001f]/g, "_").slice(0, 80) || "stream";
 }
 
-export function buildExportFilename(record: StreamRecord, ext: "json" | "csv" | "sse"): string {
+export function buildExportFilename(
+  record: StreamRecord,
+  ext: "json" | "csv" | "sse" | "har",
+): string {
   const path = shortPath(record.url).replace(/^\//, "") || "stream";
   const stamp = new Date(record.startedAt).toISOString().replace(/[:.]/g, "-");
   return `sse-stream-${sanitizeFilenamePart(path)}-${stamp}.${ext}`;
