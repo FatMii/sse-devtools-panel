@@ -91,14 +91,16 @@ export const en: UI = {
     items: [
       {
         title: "Open F12 and debug",
-        description: "No proxy, and no changes to the page. After install, open DevTools and debug SSE / NDJSON there.",
+        description:
+          "No proxy, and no changes to the page. After install, open DevTools and debug SSE / NDJSON there.",
         image: "main-workbench.png",
         alt: "SSE DevTools main workbench",
         tags: ["DevTools", "MV3"],
       },
       {
         title: "Live site chats can be merged by channel",
-        description: "On sites such as DeepSeek, thinking, content, and search are merged into channels while the stream runs.",
+        description:
+          "On sites such as DeepSeek, thinking, content, and search are merged into channels while the stream runs.",
         image: "deepseek-conversation.gif",
         alt: "DeepSeek page with Conversation merge demo",
         tags: ["Conversation", "DeepSeek", "AI Web"],
@@ -128,14 +130,16 @@ export const en: UI = {
       },
       {
         title: "Night theme",
-        description: "The toolbar can switch between Light, Night, and Follow DevTools. The choice is saved in Chrome sync.",
+        description:
+          "The toolbar can switch between Light, Night, and Follow DevTools. The choice is saved in Chrome sync.",
         image: "night-theme.png",
         alt: "SSE DevTools night theme workbench",
         tags: ["Night", "Theme"],
       },
       {
         title: "Request details in one place",
-        description: "Request shows the method, status, Content-Type, and headers. Sensitive fields are redacted.",
+        description:
+          "Request shows the method, status, Content-Type, and headers. Sensitive fields are redacted.",
         image: "tab-request.png",
         alt: "Request tab showing headers and basics",
         tags: ["Request", "Headers"],
