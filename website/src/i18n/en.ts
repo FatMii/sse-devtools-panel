@@ -4,7 +4,7 @@ export const en: UI = {
   meta: {
     title: "SSE DevTools Panel — SSE / EventSource / NDJSON Debugger for Chrome & Edge",
     description:
-      "SSE DevTools Panel is a Chromium DevTools extension for Chrome and Edge. Capture, parse, and visualize SSE / EventSource / NDJSON streams—timing, conversation merge, and event-level debugging.",
+      "SSE DevTools Panel is a Chrome and Edge DevTools extension for SSE, EventSource, and NDJSON. It captures streams on the page and shows the content, timing, and conversation event by event.",
     keywords:
       "SSE DevTools Panel, SSE debugger, EventSource, NDJSON, Chrome DevTools, Edge DevTools, streaming debug, AI chat stream, Server-Sent Events",
   },
@@ -18,8 +18,8 @@ export const en: UI = {
   },
   hero: {
     eyebrow: "Chrome & Edge DevTools · SSE / NDJSON",
-    title: "Understand SSE streams in DevTools",
-    lead: "Capture page SSE / NDJSON, parse events, and visualize the full stream in one DevTools panel.",
+    title: "Debug SSE streams in DevTools",
+    lead: "Captures SSE / NDJSON on the page, then shows the content, timing, and conversation event by event in DevTools.",
     ctaDemo: "See demo",
     proofLabel: "Product highlights",
     proofOpenSource: "open source",
@@ -28,7 +28,7 @@ export const en: UI = {
     maintained: "Actively maintained",
   },
   pulse: {
-    live: "Actively shipping",
+    live: "Actively maintained",
     changelogCta: "Read the Changelog",
     releasesCta: "GitHub Releases",
   },
@@ -42,44 +42,44 @@ export const en: UI = {
     items: [
       {
         title: "Network does not cover these streams",
-        body: "The EventStream tab is built for standard SSE. Many AI streams use fetch + NDJSON / Connect+JSON, so Network mostly shows a whole Response body without a per-event view.",
+        body: "The EventStream tab is mainly for standard SSE. A lot of AI streams use fetch, with NDJSON or Connect+JSON as the body. Network usually shows the whole response, not one event at a time.",
       },
       {
-        title: "Only total request duration",
-        body: "First-byte delay, chunk gaps, stalls, and reconnects stay buried inside total request time—Network does not call them out.",
+        title: "Only the total duration",
+        body: "Time to first byte, gaps between chunks, stalls, and reconnects all sit inside the total request time. Network does not list them separately.",
       },
       {
-        title: "Chat is scattered in raw frames",
-        body: "Thinking, content, and tool calls mix in raw data, so you have to reassemble a reply by hand—Conversation merges them by channel.",
+        title: "The reply is mixed into raw frames",
+        body: "Thinking, content, and tool calls are mixed into the raw data. Conversation merges them into separate channels.",
       },
     ],
   },
   features: {
-    title: "Built for stream debugging",
-    subtitle: "Install and go—see every step of SSE / NDJSON inside DevTools.",
+    title: "Debug streams in DevTools",
+    subtitle: "Install it, then inspect SSE / NDJSON event by event.",
     tagsAria: (title) => `Capabilities for ${title}`,
     items: [
       {
         num: "01",
-        title: "See every event",
-        description: "Auto-capture fetch / EventSource / XHR and group by stream.",
+        title: "Events, one by one",
+        description: "Captures fetch, EventSource, and XHR, and groups them by stream.",
         image: "tab-events.png",
         alt: "Events tab listing streamed events in order",
         tags: ["Events", "Streams", "NDJSON"],
       },
       {
         num: "02",
-        title: "See stream timing",
+        title: "Timing for the stream",
         description:
-          "Arrival density, wait-ms, phase bands, and stall pins, with rows by event type. The stall threshold sits on the toolbar—400 ms until you change it.",
+          "Shows arrival density, wait time, phase bands, and stall markers, with a row per event type. Change the stall threshold on the toolbar. The default is 400 ms.",
         image: "tab-timing.png",
         alt: "Timing tab with arrival density, wait-ms track, and stall pins",
         tags: ["Timing", "TTFT", "Zoom"],
       },
       {
         num: "03",
-        title: "Conversation, assembled",
-        description: "Thinking, content, and tool calls in separate channels—no more raw NDJSON.",
+        title: "Conversation merged by channel",
+        description: "Thinking, content, and tool calls are shown in separate channels.",
         image: "tab-conversation-content.png",
         alt: "Conversation tab showing merged assistant content",
         tags: ["Conversation", "AI Web"],
@@ -91,22 +91,20 @@ export const en: UI = {
     items: [
       {
         title: "Open F12 and debug",
-        description:
-          "No proxy or code changes—debug SSE / NDJSON streams directly in the DevTools panel.",
+        description: "No proxy, and no changes to the page. After install, open DevTools and debug SSE / NDJSON there.",
         image: "main-workbench.png",
         alt: "SSE DevTools main workbench",
         tags: ["DevTools", "MV3"],
       },
       {
-        title: "Real AI chats, merged live",
-        description:
-          "On sites like DeepSeek, thinking, content, and search merge into channels while the stream runs—no reading raw frames by hand.",
+        title: "Live site chats can be merged by channel",
+        description: "On sites such as DeepSeek, thinking, content, and search are merged into channels while the stream runs.",
         image: "deepseek-conversation.gif",
         alt: "DeepSeek page with Conversation merge demo",
         tags: ["Conversation", "DeepSeek", "AI Web"],
       },
       {
-        title: "Protocol starts on Auto. Override it anytime",
+        title: "The protocol starts on Auto, and you can change it",
         description:
           "The protocol picker on Conversation detects the format for you; when it guesses wrong, pick another profile and the whole stream is re-merged. Back on Auto, it detects again.",
         image: "conversation-profile.gif",
@@ -114,41 +112,38 @@ export const en: UI = {
         tags: ["Conversation", "Profile"],
       },
       {
-        title: "Spot the stream that misbehaves",
+        title: "Streams with problems are marked",
         description:
-          "Only streams with problems show “N anomalies” under their time. Click it to list that stream only, then click a row to jump to the event. A wait longer than the stall threshold counts too. More → Anomalies still scans every stream.",
+          "Only a stream with problems shows “N anomalies” under its time, where N is the count. Open it to list that stream only, then click a row to jump to the event. A wait longer than the stall threshold counts too. More → Anomalies scans every stream.",
         image: "stream-anomalies.gif",
         alt: "Opening one stream’s problems from the sidebar and jumping to the event",
         tags: ["Anomalies", "Timing"],
       },
       {
-        title: "Smooth scrolling on long streams",
-        description:
-          "Events, Conversation, and Raw use virtual scrolling—only on-screen rows render, so heavy streams stay responsive.",
+        title: "Long streams use virtual scrolling",
+        description: "Events, Conversation, and Raw render only the rows currently on screen.",
         image: "virtual-scrolling.gif",
         alt: "Virtual scrolling demo with many events",
         tags: ["Virtual scroll", "Events", "Raw"],
       },
       {
-        title: "Night theme for late debugging",
-        description:
-          "Switch Light / Night / Follow DevTools from the toolbar; preference syncs with Chrome for comfortable night work.",
+        title: "Night theme",
+        description: "The toolbar can switch between Light, Night, and Follow DevTools. The choice is saved in Chrome sync.",
         image: "night-theme.png",
         alt: "SSE DevTools night theme workbench",
         tags: ["Night", "Theme"],
       },
       {
-        title: "Request context at a glance",
-        description:
-          "Inspect method, status, Content-Type, and headers in Request—sensitive fields are redacted so you can compare with the stream safely.",
+        title: "Request details in one place",
+        description: "Request shows the method, status, Content-Type, and headers. Sensitive fields are redacted.",
         image: "tab-request.png",
         alt: "Request tab showing headers and basics",
         tags: ["Request", "Headers"],
       },
       {
-        title: "Stats for stream health",
+        title: "Stats for the stream",
         description:
-          "First-byte delay, duration, avg / max gap, and events per second in one place—pair with Anomalies / Spec when something looks off.",
+          "You can check time to first byte, duration, average gap, max gap, and events per second, alongside Anomalies and Spec.",
         image: "dialog-stats.png",
         alt: "Stats dialog with stream performance metrics",
         tags: ["Stats", "Anomalies"],
@@ -157,7 +152,7 @@ export const en: UI = {
   },
   faq: {
     title: "FAQ",
-    subtitle: "Install and use—no long tutorial required. See GitHub README for details.",
+    subtitle: "More detail is in the GitHub README.",
     footPrefix: "More features and screenshots:",
     footLink: "GitHub README",
     items: [
@@ -174,17 +169,17 @@ export const en: UI = {
       {
         question: "Is my data uploaded?",
         answer:
-          "No. The extension parses and displays streams locally. Chrome may warn about an unverified extension in developer mode—that is expected.",
+          "No. The extension parses and displays streams locally. In developer mode, Chrome may warn that the extension is unverified. That warning is expected.",
       },
       {
         question: "How is this different from the Network panel?",
         answer:
-          "Network shows whole requests; SSE DevTools is stream-native—per-event parsing, conversation merge, timing rhythm, and TTFT for AI chats and NDJSON protocols.",
+          "Network shows the whole request. SSE DevTools splits it into events, and supports conversation merge, timing, and time to first byte for AI chats and NDJSON.",
       },
       {
         question: "Are there keyboard shortcuts?",
         answer:
-          "Yes—when the panel has focus and the cursor is not in a text field. Press ? for the full list: P pauses or resumes the refresh, 1–5 switch Events, Request, Conversation, Timing, and Raw, / opens Search All, E exports the stream as JSON, ← → step through the event drawer, Esc closes menus. It also lives under More → Shortcuts.",
+          "Yes. They work when the panel has focus and the cursor is not in a text field. Press ? for the full list: P pauses or resumes refresh, 1–5 switch Events, Request, Conversation, Timing, and Raw, / opens Search All, E exports the current stream as JSON, ← → move through the event drawer, and Esc closes menus. The same list is under More → Shortcuts.",
       },
     ],
   },
@@ -192,7 +187,7 @@ export const en: UI = {
     title: "Get the extension",
     subtitle: "Pick one path. Use the offline zip if the store is unreachable.",
     storeTitle: "Chrome Web Store",
-    storeBody: "Easiest when you can access Google—one-click install.",
+    storeBody: "If you can open Google, this is a one-click install.",
     storeCta: "Install from Chrome",
     edgeTitle: "Microsoft Edge Add-ons",
     edgeBody: "One-click install for Edge users from the official Add-ons store.",

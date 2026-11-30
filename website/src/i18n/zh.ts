@@ -4,7 +4,7 @@ export const zh: UI = {
   meta: {
     title: "SSE DevTools Panel — Chrome / Edge 的 SSE / EventSource / NDJSON 流式调试扩展",
     description:
-      "SSE DevTools Panel 是面向 Chromium DevTools（Chrome / Edge）的 SSE / EventSource / NDJSON 流式调试扩展。自动捕获网页流、按事件解析与可视化，支持时序分析、对话合并与长流调试。",
+      "SSE DevTools Panel 是 Chrome / Edge 开发者工具里的扩展，用来调试 SSE、EventSource 和 NDJSON。它会自动捕获网页上的流，按事件查看内容、时序和对话。",
     keywords:
       "SSE DevTools Panel, SSE 调试, EventSource, NDJSON, Chrome DevTools, Edge DevTools, 流式调试, AI 对话流, Server-Sent Events",
   },
@@ -18,8 +18,8 @@ export const zh: UI = {
   },
   hero: {
     eyebrow: "Chrome & Edge DevTools · SSE / NDJSON",
-    title: "在 DevTools 里看懂 SSE 流",
-    lead: "自动捕获网页 SSE / NDJSON，按事件解析与可视化，一个面板看清整条流。",
+    title: "在 DevTools 里调试 SSE 流",
+    lead: "自动捕获网页上的 SSE / NDJSON，在 DevTools 里按事件查看内容、时序和对话。",
     ctaDemo: "查看演示",
     proofLabel: "产品要点",
     proofOpenSource: "开源",
@@ -42,44 +42,44 @@ export const zh: UI = {
     items: [
       {
         title: "Network 覆盖不到这类流",
-        body: "EventStream Tab 面向标准 SSE。很多 AI 流走 fetch + NDJSON / Connect+JSON，Network 多半只能看整段 Response，缺少按事件拆开的视图。",
+        body: "EventStream 页主要给标准 SSE 用。很多 AI 流走 fetch，正文是 NDJSON 或 Connect+JSON。Network 通常只能看整段 Response，不能按事件拆开。",
       },
       {
         title: "只有整段耗时",
-        body: "首包延迟、chunk 间隔、卡顿和重连，都藏在「整请求耗时」里，Network 不会单独标出来。",
+        body: "首包延迟、chunk 间隔、卡顿和重连，都算在整次请求的耗时里。Network 不会把这几项分开列出来。",
       },
       {
         title: "对话散落在原始帧里",
-        body: "思考、正文、工具调用混在 raw 数据中，要自己对照才能读完一轮回复；Conversation 会按通道自动合并。",
+        body: "思考、正文、工具调用混在 raw 数据里，要自己对照才能读完一轮回复。Conversation 会按通道合并。",
       },
     ],
   },
   features: {
-    title: "专为流式调试设计",
-    subtitle: "装完即用，在 DevTools 里看清 SSE / NDJSON 的每一步。",
+    title: "在 DevTools 里调试流",
+    subtitle: "装上之后即可使用，按事件查看 SSE / NDJSON。",
     tagsAria: (title) => `${title} 相关能力`,
     items: [
       {
         num: "01",
-        title: "看清每一条事件",
-        description: "fetch / EventSource / XHR 自动捕获，按流分组。",
+        title: "按条查看事件",
+        description: "支持自动捕获 fetch、EventSource、XHR，并按流分组。",
         image: "tab-events.png",
         alt: "Events 标签页：按序列出流式事件",
         tags: ["Events", "Streams", "NDJSON"],
       },
       {
         num: "02",
-        title: "看清推流时序",
+        title: "查看推流时序",
         description:
-          "到达密度、等待(ms)、阶段色带、卡顿浮标，按事件类型分行。卡顿阈值直接在工具条上调，默认 400 毫秒。",
+          "支持查看到达密度、等待时间、阶段色带和卡顿浮标，可按事件类型分行。卡顿阈值在工具条上改，默认 400 毫秒。",
         image: "tab-timing.png",
         alt: "时序标签页：到达密度、等待轨与卡顿浮标",
         tags: ["时序", "TTFT", "缩放"],
       },
       {
         num: "03",
-        title: "对话自动拼好",
-        description: "思考、正文、工具调用分通道展示，告别 raw NDJSON。",
+        title: "对话按通道合并",
+        description: "思考、正文、工具调用分通道展示，不用对着 raw NDJSON 读。",
         image: "tab-conversation-content.png",
         alt: "Conversation 标签页：合并后的对话正文",
         tags: ["Conversation", "AI Web"],
@@ -91,15 +91,14 @@ export const zh: UI = {
     items: [
       {
         title: "打开 F12 就能用",
-        description: "无需代理或改代码，装完在 DevTools 面板里直接调试 SSE / NDJSON 流。",
+        description: "不用代理，也不用改页面代码。装完打开 DevTools，直接调试 SSE / NDJSON。",
         image: "main-workbench.png",
         alt: "SSE DevTools 主界面工作台",
         tags: ["DevTools", "MV3"],
       },
       {
-        title: "真实站点对话也能拼好",
-        description:
-          "DeepSeek 等 AI 网页推流时，思考 / 正文 / 搜索会按通道合并，不必对着 raw 帧硬读。",
+        title: "真实站点的对话支持按通道合并",
+        description: "DeepSeek 等网页推流时，思考、正文、搜索会按通道合并。",
         image: "deepseek-conversation.gif",
         alt: "DeepSeek 网页与 Conversation 合并演示",
         tags: ["Conversation", "DeepSeek", "AI Web"],
@@ -113,41 +112,38 @@ export const zh: UI = {
         tags: ["Conversation", "协议"],
       },
       {
-        title: "哪条流有问题，一眼看到",
+        title: "有问题的流会标出来",
         description:
-          "只有出问题的流，时间下面才会多出「N 处异常」，N 是问题条数。点开只列这一条，点其中一行跳到对应事件；等得比卡顿阈值更久，也算一条。「更多 → 异常扫描」一次扫全部流。",
+          "只有出问题的流，时间下面才会多出「N 处异常」，N 是问题条数。点开只列这一条，点其中一行跳到对应事件。等待时间超过卡顿阈值，也算一条。「更多 → 异常扫描」会扫全部流。",
         image: "stream-anomalies.gif",
         alt: "从左侧点开这一条流的异常，并跳到对应事件",
         tags: ["异常扫描", "时序"],
       },
       {
-        title: "长流也能顺畅滚动",
-        description:
-          "Events / 对话 / Raw 使用虚拟滚动：事件再多也只渲染可见区域，长连接调试不卡顿。",
+        title: "长流支持虚拟滚动",
+        description: "Events、对话、Raw 使用虚拟滚动，只渲染当前看得到的区域。",
         image: "virtual-scrolling.gif",
         alt: "虚拟滚动演示：大量事件仍流畅浏览",
         tags: ["Virtual scroll", "Events", "Raw"],
       },
       {
-        title: "暗夜主题护眼",
-        description:
-          "工具栏切换浅色 / 暗夜 / 跟随 DevTools，偏好保存在 Chrome 同步，夜间调试更舒服。",
+        title: "支持暗夜主题",
+        description: "工具栏可切换浅色、暗夜，或跟随 DevTools。这个选择会保存在 Chrome 同步里。",
         image: "night-theme.png",
         alt: "SSE DevTools 暗夜主题界面",
         tags: ["Night", "Theme"],
       },
       {
-        title: "请求上下文一眼清",
-        description:
-          "Request 查看方法、状态、Content-Type 与头信息，敏感字段自动脱敏，对照流内容更方便。",
+        title: "请求信息集中查看",
+        description: "Request 里可以看方法、状态、Content-Type 和请求头。敏感字段会自动脱敏。",
         image: "tab-request.png",
         alt: "Request 标签页：请求头与基础信息",
         tags: ["Request", "Headers"],
       },
       {
-        title: "Stats 看清流健康度",
+        title: "支持查看流的统计",
         description:
-          "首包延迟、总时长、平均 / 最大间隔、每秒事件数一屏汇总；也可配合 Anomalies / Spec 排查异常。",
+          "可查看首包延迟、总时长、平均间隔、最大间隔和每秒事件数，也可以配合异常扫描和 Spec 一起看。",
         image: "dialog-stats.png",
         alt: "Stats 对话框：流式性能指标",
         tags: ["Stats", "Anomalies"],
@@ -156,7 +152,7 @@ export const zh: UI = {
   },
   faq: {
     title: "常见问题",
-    subtitle: "安装即用，无需长篇教程。更多细节见 GitHub README。",
+    subtitle: "更多细节见 GitHub README。",
     footPrefix: "更多功能说明与截图：",
     footLink: "GitHub README",
     items: [
@@ -178,7 +174,7 @@ export const zh: UI = {
       {
         question: "和 Network 面板有什么区别？",
         answer:
-          "Network 看整段请求；SSE DevTools 专为流式设计——按事件解析、对话合并、时序节奏与 TTFT，适合 AI 对话与 NDJSON 私有协议。",
+          "Network 看的是整段请求。SSE DevTools 按事件拆开，并支持对话合并、时序和首包延迟，用来看 AI 对话和 NDJSON。",
       },
       {
         question: "有快捷键吗？",

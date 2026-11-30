@@ -361,8 +361,8 @@ code {
 }
 
 .hero-copy {
-  /* YaHei is wider than Noto Sans SC; 40rem wraps the Chinese title on large screens. */
-  max-width: 43rem;
+  /* YaHei is wider than Noto Sans SC. Keep this wide enough that the Chinese lead stays one line. */
+  max-width: 52rem;
   margin: 0 auto;
   text-align: center;
 }
@@ -373,6 +373,7 @@ code {
 }
 
 .hero-copy .lead {
+  max-width: none;
   margin-left: auto;
   margin-right: auto;
 }
@@ -429,7 +430,7 @@ code {
 }
 
 .lead {
-  max-width: 36em;
+  max-width: 52rem;
   margin: 18px 0 0;
   color: var(--text-soft);
   font-size: clamp(1.02rem, 1.5vw, 1.125rem);
@@ -1082,9 +1083,11 @@ img[data-zoomable] {
 
 .pulse-item {
   display: grid;
-  gap: 8px;
+  grid-template-rows: 44px auto auto;
+  align-content: start;
   height: 100%;
-  padding: 16px 18px;
+  padding: 0 0 16px;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1101,28 +1104,51 @@ img[data-zoomable] {
 }
 
 .pulse-item-top {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
+  column-gap: 12px;
+  height: 44px;
+  padding: 0 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
 }
 
 .pulse-item-version {
-  color: var(--accent);
-  font: 600 12px/1.2 var(--font-mono);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 4.75rem;
+  height: 22px;
+  color: var(--live-text);
+  background: var(--live-bg);
+  border: 1px solid var(--live-border);
+  border-radius: var(--radius-pill);
+  font: 600 12px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .pulse-item-title {
+  align-self: start;
+  min-height: calc(1.35em * 2);
+  margin: 12px 16px 0;
   color: var(--text);
   font-weight: 650;
   line-height: 1.35;
   letter-spacing: -0.02em;
 }
 
+.pulse-item-points {
+  align-self: start;
+  margin: 10px 16px 0;
+}
+
 .pulse-item time {
+  justify-self: end;
   color: var(--text-faint);
-  font: 12px/1.2 var(--font-mono);
+  font: 12px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 

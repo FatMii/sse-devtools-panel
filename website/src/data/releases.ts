@@ -26,21 +26,21 @@ export const releasePulse: {
       version: "1.5.0",
       date: "2026-11-30",
       title: {
-        zh: "iframe 里的流也能抓，还能导出 HAR",
-        en: "Capture streams inside iframes, and export them as HAR",
+        zh: "每一条流支持以 HAR 格式导出",
+        en: "Every stream can be exported as HAR",
       },
       ...releaseCopy(
         [
-          "页面里 iframe 打开的流也会被抓到。本地 demo 可以用「Fetch SSE in iframe」试。",
-          "选中的流可以导出成 HAR 1.2，Chrome 的 Network 和 Charles 都能打开。",
-          "导入除了原来的 JSON，还支持带响应正文的 HAR 和 .sse。自己导出的 HAR 再导回来时，事件和时间还在。",
-          "「更多 → 粘贴原文」可以把粘贴的 SSE、NDJSON 或 Connect+JSON 正文还原成一条流。",
+          "支持捕捉 iframe 里的 SSE 流，可在本地 demo 环境里点击 Fetch SSE in iframe 体验效果。",
+          "选中的流支持导出为 HAR 1.2 格式。",
+          "导入保留事件和时间。",
+          "「更多 → 粘贴原文」支持把 SSE、NDJSON 或 Connect+JSON 还原成一条流。",
         ],
         [
-          "Streams opened inside an iframe are captured too. Try Fetch SSE in iframe on the local demo.",
-          "The selected stream can be exported as HAR 1.2, which Chrome Network and Charles can open.",
-          "Import accepts the existing JSON, a HAR that still has the response body, and .sse files. Importing a HAR exported from this panel keeps the events and their times.",
-          "More → Paste raw rebuilds a stream from pasted SSE, NDJSON, or Connect+JSON text.",
+          "Supports capturing SSE streams inside iframes. In the local demo, click Fetch SSE in iframe to try it.",
+          "The selected stream can be exported as HAR 1.2.",
+          "Import keeps the events and their times.",
+          "More → Paste raw can turn pasted SSE, NDJSON, or Connect+JSON back into a stream.",
         ],
       ),
     },
@@ -48,8 +48,8 @@ export const releasePulse: {
       version: "1.4.0",
       date: "2026-11-05",
       title: {
-        zh: "协议可改，卡顿可调，异常直达",
-        en: "Pick the protocol, set the stall, jump straight to anomalies",
+        zh: "支持手改协议，支持调节卡顿阈值",
+        en: "You can override the protocol and change the stall threshold",
       },
       ...releaseCopy(
         [
