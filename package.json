@@ -3,7 +3,7 @@
   "version": "1.5.0",
   "private": true,
   "license": "MIT",
-  "homepage": "https://fatmii.github.io/sse-devtools-panel/",
+  "homepage": "https://sse.fatmii.com/",
   "description": "Chromium (Chrome/Edge) DevTools panel for debugging SSE / NDJSON / Connect+JSON streaming responses",
   "type": "module",
   "packageManager": "pnpm@10.13.1",

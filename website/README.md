@@ -8,7 +8,8 @@ From repo root:
 
 ```bash
 pnpm website:dev       # sync screenshots + http://localhost:4321/ (local dev, base path /)
-pnpm website:build     # build extension zip + Astro site for GitHub Pages
+pnpm website:build     # GitHub Pages build (base /sse-devtools-panel/)
+pnpm website:build:cn  # mainland build for https://sse.fatmii.com/ (base /)
 pnpm release:zip       # package dist/ → website/public/releases/*.zip
 ```
 
@@ -22,8 +23,9 @@ Demo motion on the marketing site uses encoded **WebM/MP4** (plus poster JPG), n
 pnpm website:encode-media
 ```
 
-GitHub Pages production URL uses base path `/sse-devtools-panel/` (trailing slash):
-https://fatmii.github.io/sse-devtools-panel/
+Official site: https://sse.fatmii.com/ (`pnpm website:build:cn`, then upload `website/dist`).
+
+GitHub Pages remains a mirror at https://fatmii.github.io/sse-devtools-panel/ with base path `/sse-devtools-panel/`. That copy is what `pnpm website:build` and `.github/workflows/deploy-website.yml` publish. Its canonical URL stays on GitHub Pages.
 
 From `website/`:
 
@@ -47,8 +49,8 @@ Store install (no sideload): [Chrome Web Store](https://chromewebstore.google.co
 
 ## Deploy
 
+- **sse.fatmii.com**: build with `pnpm website:build:cn` and upload `website/dist` to the server. Pushing `main` does not update this host.
 - **GitHub Pages**: push to `main` triggers `.github/workflows/deploy-website.yml`
-- **Custom domain**: set `site` in `astro.config.mjs` and configure DNS + HTTPS on your host
 
 ## Structure
 

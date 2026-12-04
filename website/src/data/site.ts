@@ -2,7 +2,7 @@ import manifest from "../../../manifest.json";
 
 /** 备案号下来后只改这里，然后重新构建。未取得号之前必须留空，页面不展示备案号。 */
 export const compliance = {
-  icpNumber: "",
+  icpNumber: "粤ICP备2026198206号-1",
   psbNumber: "",
   icpUrl: "https://beian.miit.gov.cn/",
   psbUrl: "https://beian.mps.gov.cn/",

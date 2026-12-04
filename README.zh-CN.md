@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://fatmii.github.io/sse-devtools-panel/"><img alt="Website" src="https://img.shields.io/badge/Website-GitHub%20Pages-1d4ed8"></a>
+  <a href="https://sse.fatmii.com/"><img alt="Website" src="https://img.shields.io/badge/Website-sse.fatmii.com-1d4ed8"></a>
   &nbsp;
   <a href="https://chromewebstore.google.com/detail/sse-devtools-panel/kffpkefnkmabnkhklmnjkihiiclggnni"><img alt="Chrome Web Store" src="https://img.shields.io/chrome-web-store/v/kffpkefnkmabnkhklmnjkihiiclggnni?label=Chrome%20Web%20Store"></a>
   &nbsp;
@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">
-  <a href="https://fatmii.github.io/sse-devtools-panel/"><strong>官方网站</strong></a>
+  <a href="https://sse.fatmii.com/"><strong>官方网站</strong></a>
   ·
   <a href="./CHANGELOG.md"><strong>更新日志</strong></a>
   ·
