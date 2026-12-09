@@ -1,6 +1,7 @@
 ---
 import type { Locale } from "../i18n";
 import { getTranslations } from "../i18n";
+import { renderReleaseText } from "../data/release-text";
 import { formatReleaseDate, releasePulse } from "../data/releases";
 import { site } from "../data/site";
 
@@ -30,10 +31,10 @@ const latestPoints = latest.points?.map((point) => point[lang]) ?? [
       <span class="pulse-version">v{latest.version}</span>
       <time datetime={latest.date}>{formatReleaseDate(latest.date, lang)}</time>
     </div>
-    <h3>{latest.title[lang]}</h3>
+    <h3 set:html={renderReleaseText(latest.title[lang])} />
     <ol class="pulse-points pulse-latest-points">
       {latestPoints.map((point) => (
-        <li>{point}</li>
+        <li><span set:html={renderReleaseText(point)} /></li>
       ))}
     </ol>
     <div class="pulse-latest-actions">
@@ -60,10 +61,10 @@ const latestPoints = latest.points?.map((point) => point[lang]) ?? [
               <span class="pulse-item-version">v{item.version}</span>
               <time datetime={item.date}>{formatReleaseDate(item.date, lang)}</time>
             </div>
-            <span class="pulse-item-title">{item.title[lang]}</span>
+            <span class="pulse-item-title" set:html={renderReleaseText(item.title[lang])} />
             <ol class="pulse-points pulse-item-points">
               {item.points.map((point) => (
-                <li>{point[lang]}</li>
+                <li><span set:html={renderReleaseText(point[lang])} /></li>
               ))}
             </ol>
           </a>
