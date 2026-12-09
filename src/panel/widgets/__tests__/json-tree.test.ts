@@ -106,3 +106,109 @@ describe("applyTreeSearch fine-grained highlights", () => {
     expect(tree.querySelector(".json-value")?.textContent).toBe('"hello world"');
   });
 });
+
+describe("json tree expand all", () => {
+  const nested = { level1: { level2: { level3: { value: 1 } } } };
+
+  function collection(tree: HTMLElement, path: string): HTMLElement {
+    const row = tree.querySelector<HTMLElement>(
+      `.json-collection[data-path="${CSS.escape(path)}"]`,
+    );
+    expect(row).not.toBeNull();
+    return row!;
+  }
+
+  function clickAction(tree: HTMLElement, action: "expand-all" | "collapse-all"): void {
+    const button = tree.querySelector<HTMLButtonElement>(`[data-action="${action}"]`);
+    expect(button).not.toBeNull();
+    button!.click();
+  }
+
+  it("starts at the default depth and does not expand long strings", () => {
+    const raw = "a".repeat(JSON_STRING_PREVIEW_CHARS + 20);
+    const tree = createJsonTree({ blob: raw, ...nested }, { defaultExpandDepth: 2 });
+
+    expect(tree.querySelector(".json-tree-toolbar")).not.toBeNull();
+    expect(collection(tree, "$").classList.contains("expanded")).toBe(true);
+    expect(collection(tree, "$.level1").classList.contains("expanded")).toBe(true);
+    expect(collection(tree, "$.level1.level2").classList.contains("expanded")).toBe(false);
+    expect(
+      collection(tree, "$.level1.level2").querySelector(":scope > .json-children")?.hidden,
+    ).toBe(true);
+    expect(tree.querySelector(".json-value.json-string")?.classList.contains("is-expanded")).toBe(
+      false,
+    );
+    expect(createJsonTree("hello").querySelector(".json-tree-toolbar")).toBeNull();
+  });
+
+  it("expands every object and array, then restores the default depth", () => {
+    const tree = createJsonTree(
+      { level1: { level2: { level3: { value: 1 } }, tail: 0 } },
+      { defaultExpandDepth: 2 },
+    );
+    const level2 = collection(tree, "$.level1.level2");
+    const comma = level2.querySelector<HTMLElement>(":scope > .json-toggle-line > .json-comma");
+
+    expect(level2.classList.contains("expanded")).toBe(false);
+    expect(comma?.hidden).toBe(false);
+
+    clickAction(tree, "expand-all");
+    expect(level2.classList.contains("expanded")).toBe(true);
+    expect(collection(tree, "$.level1.level2.level3").classList.contains("expanded")).toBe(true);
+    expect(
+      collection(tree, "$.level1.level2.level3").querySelector(":scope > .json-children")?.hidden,
+    ).toBe(false);
+    expect(comma?.hidden).toBe(true);
+
+    clickAction(tree, "collapse-all");
+    expect(collection(tree, "$").classList.contains("expanded")).toBe(true);
+    expect(collection(tree, "$.level1").classList.contains("expanded")).toBe(true);
+    expect(level2.classList.contains("expanded")).toBe(false);
+    expect(level2.querySelector(":scope > .json-children")?.hidden).toBe(true);
+    expect(comma?.hidden).toBe(false);
+  });
+
+  it("leaves empty objects and arrays inline", () => {
+    const tree = createJsonTree(
+      { empty: {}, list: [], level1: { level2: { hole: {} } } },
+      { defaultExpandDepth: 2 },
+    );
+    const empty = collection(tree, "$.empty");
+    const list = collection(tree, "$.list");
+
+    expect(empty.querySelector(":scope > .json-children")).toBeNull();
+    expect(empty.textContent).toContain("{}");
+    expect(list.textContent).toContain("[]");
+    expect(empty.querySelector(".json-arrow")?.textContent).toBe("");
+
+    clickAction(tree, "expand-all");
+    expect(empty.querySelector(":scope > .json-children")).toBeNull();
+    expect(list.querySelector(":scope > .json-children")).toBeNull();
+    expect(collection(tree, "$.level1.level2").classList.contains("expanded")).toBe(true);
+    const hole = collection(tree, "$.level1.level2.hole");
+    expect(hole.querySelector(":scope > .json-children")).toBeNull();
+    expect(hole.textContent).toContain("{}");
+    expect(hole.querySelector(".json-arrow")?.textContent).toBe("");
+
+    clickAction(tree, "collapse-all");
+    expect(collection(tree, "$.level1.level2").classList.contains("expanded")).toBe(false);
+    expect(empty.textContent).toContain("{}");
+    expect(list.textContent).toContain("[]");
+  });
+
+  it("keeps search highlights after expand all", () => {
+    const tree = createJsonTree(
+      { level1: { level2: { message: "hello world" } } },
+      {
+        defaultExpandDepth: 2,
+      },
+    );
+    clickAction(tree, "expand-all");
+    const count = applyTreeSearch(tree, "wor");
+    expect(count).toBeGreaterThan(0);
+    const marks = tree.querySelectorAll("mark.search-mark");
+    expect(marks.length).toBeGreaterThan(0);
+    expect([...marks].every((mark) => mark.textContent === "wor")).toBe(true);
+    expect(collection(tree, "$.level1.level2").classList.contains("expanded")).toBe(true);
+  });
+});
