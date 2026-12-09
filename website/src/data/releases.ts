@@ -23,6 +23,24 @@ export const releasePulse: {
 } = {
   items: [
     {
+      version: "1.5.1",
+      date: "2026-12-09",
+      title: {
+        zh: "JSON 预览可以全部展开",
+        en: "JSON preview can expand all",
+      },
+      ...releaseCopy(
+        [
+          "JSON 树可以全部展开，也可以折回默认的两层。范围是对象和数组，超长字符串仍用「展开」。",
+          "很长的字段留在键的旁边换行，续行对齐值的开头，不再把整棵树撑出去。",
+        ],
+        [
+          "The JSON tree can expand every object and array, or fold back to the default two levels. Very long strings still use Show more.",
+          "A long field wraps beside its key, and the next line lines up with the value instead of stretching the tree.",
+        ],
+      ),
+    },
+    {
       version: "1.5.0",
       date: "2026-11-30",
       title: {

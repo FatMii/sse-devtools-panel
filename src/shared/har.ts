@@ -9,7 +9,7 @@ import {
 } from "./stream-snapshot";
 import type { StreamKind, StreamRecord } from "./types";
 
-const HAR_CREATOR = { name: "SSE DevTools Panel", version: "1.5.0" };
+const HAR_CREATOR = { name: "SSE DevTools Panel", version: "1.5.1" };
 
 /** HAR 1.2 custom field. Other tools ignore it; our importer uses it for an exact round trip. */
 const EVENTSTREAM_FIELD = "_eventstream";
