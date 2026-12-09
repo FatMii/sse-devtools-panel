@@ -56,12 +56,46 @@ export function createJsonTree(
   const depth = options?.defaultExpandDepth ?? 1;
   const root = document.createElement("div");
   root.className = "json-tree";
-  root.appendChild(renderNode(null, value, 0, depth, true, true, "$"));
+  root.dataset.expandDepth = String(depth);
+  const node = renderNode(null, value, 0, depth, true, true, "$");
+  if (node.querySelector(".json-children")) {
+    root.appendChild(createExpansionToolbar(root));
+  }
+  root.appendChild(node);
   const firstFocusable = root.querySelector<HTMLElement>(".json-focusable");
   if (firstFocusable) {
     setActiveLine(firstFocusable);
   }
   return root;
+}
+
+function createExpansionToolbar(root: HTMLElement): HTMLElement {
+  const bar = document.createElement("div");
+  bar.className = "json-tree-toolbar";
+
+  const expandBtn = document.createElement("button");
+  expandBtn.type = "button";
+  expandBtn.className = "json-tree-action";
+  expandBtn.dataset.action = "expand-all";
+  expandBtn.textContent = t("jsonExpandAll");
+  expandBtn.title = t("jsonExpandAllTitle");
+
+  const collapseBtn = document.createElement("button");
+  collapseBtn.type = "button";
+  collapseBtn.className = "json-tree-action";
+  collapseBtn.dataset.action = "collapse-all";
+  collapseBtn.textContent = t("jsonCollapseAll");
+  collapseBtn.title = t("jsonCollapseAllTitle");
+
+  expandBtn.addEventListener("click", () => {
+    setJsonTreeExpansion(root, "all");
+  });
+  collapseBtn.addEventListener("click", () => {
+    setJsonTreeExpansion(root, "default");
+  });
+
+  bar.append(expandBtn, collapseBtn);
+  return bar;
 }
 
 type JsonTreeContextMenuDetail = {
@@ -182,13 +216,30 @@ function highlightMatchedNode(node: HTMLElement, filter: TextFilter): void {
   }
 }
 
+function isExpandableCollection(row: HTMLElement): boolean {
+  return row.querySelector(":scope > .json-children") != null;
+}
+
+/** Expand or collapse every object/array. "default" restores the tree's initial depth. */
+export function setJsonTreeExpansion(root: HTMLElement, mode: "all" | "default"): void {
+  const expandDepth = Number(root.dataset.expandDepth ?? "1");
+  const rows = root.querySelectorAll<HTMLElement>(".json-collection");
+  for (const row of rows) {
+    if (!isExpandableCollection(row)) continue;
+    const depth = Number(row.dataset.depth ?? "0");
+    const shouldExpand = mode === "all" || depth < expandDepth;
+    if (shouldExpand) expandCollection(row);
+    else collapseCollection(row);
+  }
+}
+
 function expandCollection(row: HTMLElement): void {
-  if (row.classList.contains("expanded")) return;
+  if (!isExpandableCollection(row) || row.classList.contains("expanded")) return;
 
   const head = row.querySelector<HTMLElement>(":scope > .json-toggle-line");
   const children = row.querySelector<HTMLElement>(":scope > .json-children");
   const closeLine = row.querySelector<HTMLElement>(":scope > .json-close");
-  if (!head) return;
+  if (!head || !children) return;
 
   const arrow = head.querySelector<HTMLElement>(".json-arrow");
   const preview = head.querySelector<HTMLElement>(".json-preview");
@@ -202,11 +253,34 @@ function expandCollection(row: HTMLElement): void {
   head.setAttribute("aria-expanded", "true");
   if (preview) preview.hidden = true;
   if (openBrace) openBrace.hidden = false;
-  if (children) children.hidden = false;
+  children.hidden = false;
   if (closeLine) closeLine.hidden = false;
-  if (headComma) {
-    headComma.hidden = true;
+  if (headComma) headComma.hidden = true;
+}
+
+function collapseCollection(row: HTMLElement): void {
+  if (!isExpandableCollection(row) || !row.classList.contains("expanded")) return;
+
+  const head = row.querySelector<HTMLElement>(":scope > .json-toggle-line");
+  const children = row.querySelector<HTMLElement>(":scope > .json-children");
+  const closeLine = row.querySelector<HTMLElement>(":scope > .json-close");
+  if (!head || !children) return;
+
+  const arrow = head.querySelector<HTMLElement>(".json-arrow");
+  const preview = head.querySelector<HTMLElement>(".json-preview");
+  const openBrace = head.querySelector<HTMLElement>(".json-brace");
+  const headComma = head.querySelector<HTMLElement>(".json-comma");
+
+  row.classList.remove("expanded");
+  if (arrow && !arrow.classList.contains("json-arrow-empty")) {
+    arrow.textContent = "▶";
   }
+  head.setAttribute("aria-expanded", "false");
+  if (preview) preview.hidden = false;
+  if (openBrace) openBrace.hidden = true;
+  children.hidden = true;
+  if (closeLine) closeLine.hidden = true;
+  if (headComma) headComma.hidden = headComma.dataset.isLast !== "0";
 }
 
 function renderNode(
@@ -254,6 +328,7 @@ function renderCollection(
   const expanded = depth < expandDepth;
   const row = document.createElement("div");
   row.className = "json-node json-collection" + (expanded ? " expanded" : "");
+  row.dataset.depth = String(depth);
   row.dataset.searchText = [path, key ?? (type === "array" ? "array" : "object")]
     .filter(Boolean)
     .join(" ");
@@ -352,15 +427,8 @@ function renderCollection(
   head.appendChild(headComma);
 
   const toggle = () => {
-    const next = !row.classList.contains("expanded");
-    row.classList.toggle("expanded", next);
-    arrow.textContent = next ? "▼" : "▶";
-    head.setAttribute("aria-expanded", next ? "true" : "false");
-    preview.hidden = next;
-    openBrace.hidden = !next;
-    children.hidden = !next;
-    closeLine.hidden = !next;
-    headComma.hidden = next || isLast;
+    if (row.classList.contains("expanded")) collapseCollection(row);
+    else expandCollection(row);
   };
 
   head.addEventListener("click", (e) => {

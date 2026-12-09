@@ -1216,6 +1216,18 @@
   "requestSourceExpandLagTitle": {
     "message": "内容较大，展开后可能导致面板卡顿"
   },
+  "jsonExpandAll": {
+    "message": "全部展开"
+  },
+  "jsonExpandAllTitle": {
+    "message": "展开所有对象和数组"
+  },
+  "jsonCollapseAll": {
+    "message": "全部折叠"
+  },
+  "jsonCollapseAllTitle": {
+    "message": "折叠回默认层级"
+  },
   "jsonShowMore": {
     "message": "展开"
   },

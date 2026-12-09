@@ -1216,6 +1216,18 @@
   "requestSourceExpandLagTitle": {
     "message": "Large payload — expanding may lag or freeze this panel"
   },
+  "jsonExpandAll": {
+    "message": "Expand all"
+  },
+  "jsonExpandAllTitle": {
+    "message": "Expand every object and array"
+  },
+  "jsonCollapseAll": {
+    "message": "Collapse all"
+  },
+  "jsonCollapseAllTitle": {
+    "message": "Collapse back to the default depth"
+  },
   "jsonShowMore": {
     "message": "Show more"
   },
