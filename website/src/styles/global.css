@@ -1111,9 +1111,7 @@ img[data-zoomable] {
   height: 100%;
   padding: 16px 16px 18px;
   overflow: hidden;
-  background:
-    linear-gradient(160deg, var(--accent-soft), transparent 48%),
-    var(--surface);
+  background: linear-gradient(160deg, var(--accent-soft), transparent 48%), var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: 0 12px 32px var(--shadow);
