@@ -230,7 +230,8 @@
 
 .request-payload-content .json-tree {
   width: 100%;
-  min-width: max-content;
+  max-width: 100%;
+  min-width: 0;
   font-size: var(--text-base);
   line-height: 1.5;
 }

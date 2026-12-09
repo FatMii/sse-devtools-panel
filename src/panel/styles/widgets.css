@@ -3,6 +3,8 @@
   font-family: var(--mono);
   font-size: var(--text-sm);
   line-height: 1.65;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .json-tree-toolbar {
@@ -43,9 +45,11 @@
 
 .json-line {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: baseline;
   gap: 4px;
+  max-width: 100%;
+  min-width: 0;
   min-height: 17px;
   padding: 0 3px;
   border-radius: var(--r-sm);
@@ -79,7 +83,7 @@
 .json-arrow {
   display: inline-block;
   width: 12px;
-  flex-shrink: 0;
+  flex: none;
   font-size: 9px;
   color: var(--text-muted);
   text-align: center;
@@ -94,10 +98,25 @@
   margin-left: 16px;
   border-left: 1px solid var(--stroke);
   padding-left: 8px;
+  min-width: 0;
+}
+
+.json-node {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .json-key {
+  flex: none;
   color: var(--json-key);
+}
+
+/* Stay beside the key; wrapped lines align with the value, not the row start. */
+.json-value,
+.json-string-group {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .json-brace,
@@ -111,7 +130,6 @@
 
 /* Inline group so meta/actions sit after the string's last glyph while text wraps. */
 .json-string-group {
-  flex: 1 1 0%;
   min-width: 0;
 }
 
